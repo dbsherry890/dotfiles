@@ -45,8 +45,8 @@ alias dc="docker compose"
 alias k="kubectl"
 #
 # ── Obsidian ──────────────────────────────────────────────────────────────────
-alias learn="cd ~/obsidian/learning/ && nvim"
-alias notes="cd ~/obsidian/ercotnotes/ && nvim"
+alias notes="cd ~/obsidian/ && nvim"
+alias ercot="cd ~/obsidian/ERCOT/2-Areas/Weekly/ && nvim"
 
 # ── Launch ────────────────────────────────────────────────────────────────────
 alias github="open https://github.com/dbsherry890"
