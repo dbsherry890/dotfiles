@@ -64,6 +64,8 @@ alias hl='rg --passthru'
 
 # Untracked per-machine overrides
 [[ -f ~/.localrc ]] && source ~/.localrc
+[[ -f ~/.aliases ]] && source ~/.aliases
 
 # #  -- K8s --
 source <(kubectl completion zsh)
+export PATH="$(brew --prefix)/opt/postgresql@18/bin:$PATH"
