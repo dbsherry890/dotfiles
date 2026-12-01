@@ -8,8 +8,8 @@ alias ll="ls -lF"
 alias l="la -F"
 
 # ── Editing ─────────────────────────────────────────────────────────────────
-alias bashrc="nvim ~/.bashrc"
-alias zshrc="nvim ~/.zshrc"
+alias bashrc="[ -f ~/.bashrc ] && nvim ~/.bashrc"
+alias zshrc="[ -f ~/.zshrc ] && nvim ~/.zshrc"
 alias dot="nvim ~/dotfiles"
 
 # ── Git ──────────────────────────────────────────────────────────────────────
@@ -46,7 +46,7 @@ alias k="kubectl"
 #
 # ── Obsidian ──────────────────────────────────────────────────────────────────
 alias notes="cd ~/obsidian/ && nvim"
-alias ercot="cd ~/obsidian/ERCOT/2-Areas/Weekly/ && nvim"
+alias ercot="cd ~/obsidian/ERCOT/Weekly/ && nvim"
 
 # ── Launch ────────────────────────────────────────────────────────────────────
 alias github="open https://github.com/dbsherry890"

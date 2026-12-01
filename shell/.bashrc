@@ -236,4 +236,4 @@ alias data='/usr/local/bin/databricks'
 command -v databricks >/dev/null 2>&1 && eval "$(databricks completion bash)"
 
 # Untracked per-machine overrides
-[ -f ~/.localrc ] && . ~/.localrc
+[ -f ~/.shellrc ] && . ~/.shellrc
