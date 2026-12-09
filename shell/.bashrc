@@ -163,6 +163,7 @@ export CDPATH="$HOME/1_Projects/"
 
 #  -- K8s --
 command -v kubectl >/dev/null 2>&1 && eval "$(kubectl completion bash 2>/dev/null)"
+complete -o default -F __start_kubectl k
 
 eval "$(fzf --bash)"
 
@@ -237,3 +238,6 @@ command -v databricks >/dev/null 2>&1 && eval "$(databricks completion bash)"
 
 # Untracked per-machine overrides
 [ -f ~/.shellrc ] && . ~/.shellrc
+# Ctrl+V -> no-op (bind -r doesn't remove default bindings in bash 5.3)
+# so quoted-insert can't swallow the ESC of a bracketed paste
+bind '"\C-v": ""'
