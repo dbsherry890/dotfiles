@@ -1,6 +1,12 @@
 return {
   "folke/trouble.nvim",
-  opts = {}, -- for default options, refer to the configuration section for custom setup.
+  opts = {
+    focus = true,
+    modes = {
+      symbols = { focus = true, win = { size = { width = 0.4 } } },
+      lsp = { win = { size = { width = 0.4 } } },
+    },
+  },
   cmd = "Trouble",
   keys = {
     {
@@ -15,12 +21,12 @@ return {
     },
     {
       "<leader>cs",
-      "<cmd>Trouble symbols toggle focus=false<cr>",
+      "<cmd>Trouble symbols toggle<cr>",
       desc = "Symbols (Trouble)",
     },
     {
       "<leader>cl",
-      "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+      "<cmd>Trouble lsp toggle win.position=right<cr>",
       desc = "LSP Definitions / references / ... (Trouble)",
     },
     {
