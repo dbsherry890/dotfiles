@@ -63,6 +63,7 @@ case "$PLATFORM" in
         echo ""
         echo "Setting up WSL (work)..."
         link "$DOTFILES/shell/.bashrc" "$HOME/.bashrc"
+        link "$DOTFILES/powerline" "$HOME/.config/powerline"
         if [ -f "$DOTFILES/git/work.gitconfig" ]; then
             link "$DOTFILES/git/work.gitconfig" "$HOME/.gitconfig.local"
         fi
