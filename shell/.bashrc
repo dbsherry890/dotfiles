@@ -148,6 +148,14 @@ export POWERLINE_BASH_CONTINUATION=1
 export POWERLINE_BASH_SELECT=1
 . /usr/share/powerline/bindings/bash/powerline.sh
 
+# Toggle the kubectl context segment in the powerline prompt (see powerline/segments/kube.py).
+toggleContext() {
+  case "${POWERLINE_KUBE:-1}" in
+    0|off|false|no) export POWERLINE_KUBE=1; echo "kube context: on" ;;
+    *)              export POWERLINE_KUBE=0; echo "kube context: off" ;;
+  esac
+}
+
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PYTHONSTARTUP=~/.pythonstartup
 
