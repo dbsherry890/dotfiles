@@ -96,3 +96,5 @@ vim.keymap.set('n', 'gx', function()
   url = url:gsub('^[\'"]', ''):gsub('[\'"]$', '')
   vim.ui.open(url) -- picks open / xdg-open / wslview per platform
 end, { desc = 'Open URL under cursor' })
+
+vim.keymap.set('n', '<leader>tu', '<cmd>tabnew #<cr>', { desc = 'Reopen last closed tab' })
