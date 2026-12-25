@@ -18,7 +18,7 @@ $status\
 $character"""
 
 [hostname]
-ssh_only = false
+ssh_only = true   # only show the machine name over SSH
 format = '[$hostname]($style) '
 style = "bold dimmed white"
 
