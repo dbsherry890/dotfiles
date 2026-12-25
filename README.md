@@ -10,7 +10,8 @@ Config for Mac (personal) and WSL Ubuntu (work), managed with [chezmoi](https://
 | Neovim | `dot_config/nvim/` | both |
 | Zsh | `dot_zshrc` | Mac |
 | VSCode | `private_Library/.../Code/User/` | Mac (copy to Windows by hand) |
-| Bash, Powerline | `dot_bashrc`, `dot_config/powerline/` | WSL |
+| Bash | `dot_bashrc` | WSL |
+| Prompt (starship) | `dot_config/starship.toml` | both |
 
 OS-specific files are filtered in `.chezmoiignore`.
 

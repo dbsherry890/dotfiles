@@ -1,6 +1,0 @@
-{
-	"groups": {
-		"kube_context": { "fg": "white", "bg": "darkestblue", "attrs": [] },
-		"kube_context:prod": { "fg": "white", "bg": "brightred", "attrs": ["bold"] }
-	}
-}

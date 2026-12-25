@@ -1,0 +1,59 @@
+# Shared prompt for zsh (Mac) and bash (WSL). Docs: https://starship.rs/config/
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+# Same segments the old powerline prompt had, in the same order
+format = """
+$hostname\
+$python\
+$git_branch\
+$git_status\
+$kubernetes\
+$directory\
+$jobs\
+$cmd_duration\
+$line_break\
+$status\
+$character"""
+
+[hostname]
+ssh_only = false
+format = '[$hostname]($style) '
+style = "bold dimmed white"
+
+[python]
+format = '[(\($virtualenv\) )]($style)'   # only show the venv name
+
+[git_branch]
+format = '[$symbol$branch]($style) '
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+
+# Shown while STARSHIP_KUBE is set (on by default; `toggleContext` flips it)
+[kubernetes]
+disabled = false
+detect_env_vars = ["STARSHIP_KUBE"]
+format = '[$symbol$context( \($namespace\))]($style) '
+style = "cyan bold"
+
+[[kubernetes.contexts]]          # prod contexts in red, like the old segment
+context_pattern = ".*prod.*"
+style = "bold white bg:red"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = false
+style = "bold blue"
+
+[jobs]
+symbol = "✦"
+
+[cmd_duration]
+min_time = 3_000
+format = '[⏱ $duration]($style) '
+
+[status]
+disabled = false
+format = '[$status]($style) '

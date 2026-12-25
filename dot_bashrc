@@ -143,19 +143,6 @@ if [[ -z "$XDG_RUNTIME_DIR" ]]; then
   fi
 fi
 
-powerline-daemon -q
-export POWERLINE_BASH_CONTINUATION=1
-export POWERLINE_BASH_SELECT=1
-. /usr/share/powerline/bindings/bash/powerline.sh
-
-# Toggle the kubectl context segment in the powerline prompt (see powerline/segments/kube.py).
-toggleContext() {
-  case "${POWERLINE_KUBE:-1}" in
-    0|off|false|no) export POWERLINE_KUBE=1; echo "kube context: on" ;;
-    *)              export POWERLINE_KUBE=0; echo "kube context: off" ;;
-  esac
-}
-
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PYTHONSTARTUP=~/.pythonstartup
 
@@ -245,7 +232,10 @@ alias data='/usr/local/bin/databricks'
 command -v databricks >/dev/null 2>&1 && eval "$(databricks completion bash)"
 
 # Untracked per-machine overrides
-[ -f ~/.shellrc ] && . ~/.shellrc
+[ -f ~/.localrc ] && . ~/.localrc
 # Ctrl+V -> no-op (bind -r doesn't remove default bindings in bash 5.3)
 # so quoted-insert can't swallow the ESC of a bracketed paste
 bind '"\C-v": ""'
+
+# Prompt (config: ~/.config/starship.toml) — keep last
+command -v starship >/dev/null && eval "$(starship init bash)"
