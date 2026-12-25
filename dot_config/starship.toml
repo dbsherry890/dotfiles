@@ -2,6 +2,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
+right_format = "$kubernetes"
 
 # Same segments the old powerline prompt had, in the same order
 format = """
@@ -9,7 +10,6 @@ $hostname\
 $python\
 $git_branch\
 $git_status\
-$kubernetes\
 $directory\
 $jobs\
 $line_break\
@@ -33,7 +33,7 @@ format = '([$all_status$ahead_behind]($style) )'
 [kubernetes]
 disabled = false
 detect_env_vars = ["STARSHIP_KUBE"]
-format = '[$symbol$context( \($namespace\))]($style) '
+format = '[$symbol$context( \($namespace\))]($style)'
 style = "cyan bold"
 
 [[kubernetes.contexts]]          # prod contexts in red, like the old segment
