@@ -1,18 +1,18 @@
-# ── Navigation ──────────────────────────────────────────────────────────────
+# ── Navigation --
 alias ..='cd ..'
 
-# ── Listing ─────────────────────────────────────────────────────────────────
+# ── Listing ─
 alias ls="eza -1 --icons=always --group-directories-first --classify=auto"
 alias la="ls -aF"
 alias ll="ls -lF"
 alias l="la -F"
 
-# ── Editing ─────────────────────────────────────────────────────────────────
+# ── Editing ─
 alias bashrc="[ -f ~/.bashrc ] && nvim ~/.bashrc"
 alias zshrc="[ -f ~/.zshrc ] && nvim ~/.zshrc"
-alias dot="nvim ~/dotfiles"
+alias dot="chezmoi cd"
 
-# ── Git ──────────────────────────────────────────────────────────────────────
+# ── Git ─
 alias ga="git add ."
 alias gb="git branch"
 alias gc="git commit -m "
@@ -21,13 +21,13 @@ alias gp="git push"
 alias gs="git status"
 alias gco="git checkout"
 
-# ── Tmux ─────────────────────────────────────────────────────────────────────
+# ── Tmux ─
 alias ta='tmux attach -t'
 alias tls='tmux ls'
 alias tn='tmux new -s'
 alias tk='tmux kill-session -t'
 
-# ── tldr ─────────────────────────────────────────────────────────────────────
+# ── tldr ─
 export PAGER="bat -l md"
 
 export MANPAGER="less -R"
