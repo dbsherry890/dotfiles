@@ -14,7 +14,6 @@ $directory\
 $jobs\
 $cmd_duration\
 $line_break\
-$status\
 $character"""
 
 [hostname]
@@ -53,7 +52,3 @@ symbol = "✦"
 [cmd_duration]
 min_time = 3_000
 format = '[⏱ $duration]($style) '
-
-[status]
-disabled = false
-format = '[$status]($style) '
