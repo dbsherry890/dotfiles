@@ -1,0 +1,13 @@
+README.md
+
+{{ if eq .chezmoi.os "darwin" }}
+# Mac (personal): no WSL-only files
+.bashrc
+.config/powerline
+{{ else }}
+# WSL / Linux (work): no Mac-only files
+.zshrc
+Library
+.config/aerospace
+.aerospace.toml
+{{ end }}
