@@ -11,6 +11,7 @@ Config for Mac (personal) and WSL Ubuntu (work), managed with [chezmoi](https://
 | Zsh | `dot_zshrc` | Mac |
 | VSCode | `private_Library/.../Code/User/` | Mac (copy to Windows by hand) |
 | Bash | `dot_bashrc` | WSL |
+| WezTerm | `dot_wezterm.lua` | Mac |
 | Prompt (starship) | `dot_config/starship.toml` | both |
 
 OS-specific files are filtered in `.chezmoiignore`.

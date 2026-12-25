@@ -8,6 +8,7 @@ README.md
 # WSL / Linux (work): no Mac-only files
 .zshrc
 Library
+.wezterm.lua
 .config/aerospace
 .aerospace.toml
 {{ end }}
