@@ -22,8 +22,8 @@ export GROFF_NO_SGR=1
 [ -f "$HOME/.aliases" ] && . "$HOME/.aliases"
 
 # ── Prompt ───────────────────────────────────────────────────────────────────
-# Starship shows the kubectl context while STARSHIP_KUBE is set (on by default)
-export STARSHIP_KUBE="${STARSHIP_KUBE-1}"
+# Starship shows the kubectl context only while STARSHIP_KUBE is set
+# (off by default; `toggleContext` turns it on/off)
 toggleContext() {
   if [ -n "${STARSHIP_KUBE+x}" ]; then unset STARSHIP_KUBE; echo "kube context: off"
   else export STARSHIP_KUBE=1; echo "kube context: on"; fi

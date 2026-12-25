@@ -29,7 +29,7 @@ format = '[$symbol$branch]($style) '
 [git_status]
 format = '([$all_status$ahead_behind]($style) )'
 
-# Shown while STARSHIP_KUBE is set (on by default; `toggleContext` flips it)
+# Shown only while STARSHIP_KUBE is set (off by default; `toggleContext`)
 [kubernetes]
 disabled = false
 detect_env_vars = ["STARSHIP_KUBE"]
