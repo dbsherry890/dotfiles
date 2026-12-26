@@ -1,13 +1,22 @@
+{{- /* Generates ~/.config/chezmoi/chezmoi.toml on `chezmoi init` */ -}}
 {{- $work := promptBoolOnce . "work" "Is this a work machine" -}}
-[data]
-  work = {{ $work }}
 
+# ── Per-machine answers (differ by machine) ───────────────
+[data]
+work = {{ $work }}
+
+# ── Shared settings (same on every machine) ───────────────
 [diff]
-  pager = "less -R"
+pager = "less -R"
 
 [edit]
-  command = "nvim"
+command = "nvim"
 
 [merge]
-  command = "nvim"
-  args = ["-d", "{{ "{{ .Destination }}" }}", "{{ "{{ .Source }}" }}", "{{ "{{ .Target }}" }}"]
+command = "nvim"
+args = [
+  "-d",
+  "{{ "{{ .Destination }}" }}",
+  "{{ "{{ .Source }}" }}",
+  "{{ "{{ .Target }}" }}",
+]
