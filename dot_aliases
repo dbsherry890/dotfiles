@@ -26,6 +26,18 @@ alias ta='tmux attach -t'
 alias tls='tmux ls'
 alias tn='tmux new -s'
 alias tk='tmux kill-session -t'
+alias t='tmux new -A -s main'                  # attach/create "main"
+alias tt='tmux new -A -s "$(basename "$PWD")"' # session named after folder
+# Pick a session with fzf (switches if already inside tmux)
+ts() {
+  local s
+  s=$(tmux ls -F '#S' | fzf --height 40%) || return
+  if [ -n "$TMUX" ]; then
+    tmux switch-client -t "$s"
+  else
+    tmux attach -t "$s"
+  fi
+}
 
 # ── tldr ─
 export PAGER="bat -l md"
