@@ -1,0 +1,40 @@
+[color]
+	ui = true
+[user]
+	name = Daniel B Sherry
+	email = dbsherry890@gmail.com
+[push]
+	default = simple
+	autoSetupRemote = true  # first push needs no -u
+[credential]
+	helper = cache --timeout=604800
+[http]
+	postBuffer = 157286400
+[init]
+	defaultBranch = main
+[alias]
+	st = status
+  cfg = "!f() { nvim ~/.gitconfig; }; f"
+  ac = "!f() { git add . && git commit -m; }; f"
+  km = "!f() { git config --list | grep alias; }; f"
+  gr = "!f() { git log --graph --decorate --oneline; }; f"
+
+[pull]
+	rebase = true
+[diff]
+	algorithm = histogram   # cleaner diffs
+	colorMoved = default    # moved lines shown in their own color
+[merge]
+	conflictStyle = zdiff3  # conflicts also show the original text
+[rerere]
+	enabled = true          # remember and reuse conflict resolutions
+[fetch]
+	prune = true            # drop branches deleted on the remote
+[rebase]
+	autostash = true        # rebase/pull with uncommitted changes
+[help]
+	autocorrect = prompt    # "git stauts" -> offer to run status
+
+# Per-machine overrides (e.g. work identity). Ignored if missing.
+[include]
+	path = ~/.gitconfig.local

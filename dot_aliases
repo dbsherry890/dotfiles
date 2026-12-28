@@ -1,0 +1,92 @@
+# ── Navigation --
+alias ..='cd ..'
+alias ...='cd ../..'
+mcd() { mkdir -p "$1" && cd "$1"; }   # make a folder and enter it
+
+# ── Listing ─
+alias ls="eza -1 --icons=always --group-directories-first --classify=auto"
+alias la="ls -aF"
+alias ll="ls -lF"
+alias l="la -F"
+
+# ── Editing ─
+alias bashrc="[ -f ~/.bashrc ] && nvim ~/.bashrc"
+alias zshrc="[ -f ~/.zshrc ] && nvim ~/.zshrc"
+alias dot="chezmoi cd"
+
+# ── Git ─
+alias ga="git add ."
+alias gb="git branch"
+alias gc="git commit -m "
+alias gl="git log --oneline --decorate --all --graph"
+alias gp="git push"
+alias gs="git status"
+alias gco="git checkout"
+
+# ── Tmux ─
+alias ta='tmux attach -t'
+alias tls='tmux ls'
+alias tn='tmux new -s'
+alias tk='tmux kill-session -t'
+alias t='tmux new -A -s main'                  # attach/create "main"
+alias tt='tmux new -A -s "$(basename "$PWD")"' # session named after folder
+# Pick a session with fzf (switches if already inside tmux)
+ts() {
+  local s
+  s=$(tmux ls -F '#S' | fzf --height 40%) || return
+  if [ -n "$TMUX" ]; then
+    tmux switch-client -t "$s"
+  else
+    tmux attach -t "$s"
+  fi
+}
+
+# ── tldr ─
+export PAGER="bat -l md"
+
+export MANPAGER="less -R"
+alias tldr='tldr --pager'
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+alias c="clear"
+alias cm="cmatrix"
+alias e="exit"
+alias grep="grep --color=auto"
+alias py=python3
+alias src="source .venv/bin/activate"
+alias d="docker"
+alias dc="docker compose"
+alias k="kubectl"
+#
+# ── Obsidian ──────────────────────────────────────────────────────────────────
+alias notes="cd ~/obsidian/ && nvim"
+
+# ── Launch ────────────────────────────────────────────────────────────────────
+alias github="open https://github.com/dbsherry890"
+alias rm='rm -i'
+
+# ── C ─────────────────────────────────────────────────────────────────────────
+# CFLAGS is the variable make's built-in C rule reads for compiler flags.
+# Exporting it means every `make <name>` (with no Makefile) uses these flags.
+#   -Wall -Wextra -> most useful warnings on
+#   -std=c17      -> modern C standard
+#   -g            -> debug info for lldb/gdb
+export CFLAGS="-Wall -Wextra -std=c17 -g"
+
+# mr = "make & run". Pass the program name with or without .c
+# Usage: mr hello        -> builds hello.c into ./hello, then runs it
+#        mr wc input.txt -> extra args are passed to your program
+mr() {
+  local name="${1%.c}"  # target name, e.g. "hello" (make looks for hello.c)
+  shift                 # remaining args belong to your program
+  make "$name" && "./$name" "$@"  # only run if the build succeeded
+}
+
+# ── Human-only niceties ─
+# Claude Code (CLAUDECODE=1) runs commands through this file too, and
+# interactive prompts (cp -i) would hang it.
+if [ -z "$CLAUDECODE" ]; then
+  alias cp='cp -iv'
+  alias mv='mv -iv'
+  cd() { builtin cd "$@" && [[ $- == *i* ]] && ls; }   # list after cd
+fi

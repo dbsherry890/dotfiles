@@ -1,0 +1,26 @@
+{{- /* Generates ~/.config/chezmoi/chezmoi.toml on `chezmoi init` */ -}}
+{{- $work := promptBoolOnce . "work" "Is this a work machine" -}}
+
+# Plain files become symlinks into this repo, so editing ~/.zshrc edits
+# the repo directly. Templates and private/executable files stay copies.
+mode = "symlink"
+
+# ── Per-machine answers (differ by machine) ───────────────
+[data]
+work = {{ $work }}
+
+# ── Shared settings (same on every machine) ───────────────
+[diff]
+pager = "less -R"
+
+[edit]
+command = "nvim"
+
+[merge]
+command = "nvim"
+args = [
+  "-d",
+  "{{ "{{ .Destination }}" }}",
+  "{{ "{{ .Source }}" }}",
+  "{{ "{{ .Target }}" }}",
+]
