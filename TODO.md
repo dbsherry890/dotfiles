@@ -28,6 +28,10 @@ Candidates to revisit later. Not deployed (listed in .chezmoiignore).
 - [ ] Tailscale: Mac + phone → SSH in, `tmux attach`
 
 ## WSL (when back at the work machine)
+- [ ] Repo is public: move work-specific lines from `dot_bashrc` into
+      the untracked `~/.localrc` on WSL (Jira URL, Databricks host,
+      OneDrive/`win` paths, `TNS_ADMIN`, `/home/dsherry` paths). They stay
+      in git history unless the history is squashed again afterwards
 - [ ] `chezmoi init --apply git@github.com:dbsherry890/dotfiles.git`
       (answer yes to "work machine"); commit any `~/Dotfiles` edits first
 - [ ] Switch to zsh (`sudo apt install zsh && chsh -s "$(which zsh)"`),
